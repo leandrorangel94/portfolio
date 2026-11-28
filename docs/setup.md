@@ -23,6 +23,10 @@ npm install
 
 Nenhuma.
 
-## Deploy
+## Deploy (GitHub Pages)
 
-O build gera arquivos estáticos (`dist/portfolio/browser`), publicáveis em qualquer hospedagem estática (GitHub Pages, Netlify, Vercel etc.). Em subcaminhos (ex.: GitHub Pages), ajuste com `ng build --base-href /portfolio/`.
+O workflow `.github/workflows/deploy.yml` publica a cada push na `main`, com `--base-href /portfolio/`. Site: https://leandrorangel94.github.io/portfolio/
+
+Na primeira vez: no GitHub, em **Settings → Pages → Build and deployment → Source**, escolha **GitHub Actions**.
+
+Se o repositório for renomeado (ex.: `leandrorangel94.github.io`, que serve na raiz), ajuste o `--base-href` no workflow e as URLs `og:url`/`og:image` em `src/index.html`.
