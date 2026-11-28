@@ -1,0 +1,92 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.footer {
+  padding: 3rem 0 3rem;
+  background-color: var(--first-color-second);
+
+  &__container {
+    gap: 2.5rem;
+
+    @include up(sm) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include up(md) {
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+    }
+  }
+
+  &__title {
+    margin-bottom: var(--mb-0-25);
+    color: #fff;
+    font-size: var(--h1-font-size);
+  }
+
+  &__subtitle {
+    font-size: var(--small-font-size);
+  }
+
+  &__subtitle,
+  &__link,
+  &__social {
+    color: hsl(var(--hue-color), 8%, 85%);
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+
+    @include up(sm) {
+      flex-direction: column;
+    }
+
+    @include up(md) {
+      flex-direction: row;
+    }
+  }
+
+  &__link,
+  &__social {
+    transition:
+      color 0.3s,
+      transform 0.3s var(--ease-out);
+
+    &:hover {
+      color: #fff;
+    }
+  }
+
+  &__socials {
+    display: flex;
+    gap: 1.5rem;
+
+    @include up(md) {
+      justify-self: end;
+    }
+  }
+
+  &__social {
+    font-size: 1.25rem;
+
+    &:hover {
+      transform: translateY(-3px);
+    }
+  }
+
+  &__copy {
+    margin-top: 3.5rem;
+    color: hsl(var(--hue-color), 8%, 70%);
+    font-size: var(--smaller-font-size);
+    text-align: center;
+  }
+}
+
+:host-context(body.dark-theme) .footer__title {
+  color: var(--title-color);
+}

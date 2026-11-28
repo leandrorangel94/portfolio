@@ -1,0 +1,45 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+// Mobile: faixa de ponta a ponta. Desktop: cartão arredondado.
+.cta {
+  padding: 2rem 0 4rem;
+
+  &__bg {
+    padding-block: 3rem;
+    background-color: var(--first-color-second);
+    text-align: center;
+
+    @include up(md) {
+      padding: 0;
+      background: none;
+      text-align: left;
+    }
+  }
+
+  &__container {
+    @include up(md) {
+      padding: 3rem 2.5rem;
+      border-radius: 1rem;
+      background-color: var(--first-color-second);
+    }
+  }
+
+  &__title {
+    margin-bottom: var(--mb-0-75);
+    color: #fff;
+    font-size: var(--h2-font-size);
+  }
+
+  &__description {
+    margin-bottom: var(--mb-1-5);
+    color: hsl(var(--hue-color), 8%, 85%);
+  }
+}
+
+:host-context(body.dark-theme) .cta__title {
+  color: var(--title-color);
+}

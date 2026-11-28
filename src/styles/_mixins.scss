@@ -1,0 +1,21 @@
+@use 'sass:map';
+
+$breakpoints: (
+  sm: 568px,
+  md: 768px,
+  lg: 1024px,
+);
+
+/// Mobile-first: aplica o conteúdo a partir do breakpoint (sm, md, lg).
+@mixin up($name) {
+  @media screen and (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+/// Celulares muito estreitos (ex.: iPhone SE antigo, 320px).
+@mixin xs-only {
+  @media screen and (max-width: 350px) {
+    @content;
+  }
+}

@@ -1,0 +1,71 @@
+<section class="contact section" id="contact">
+  <app-section-title title="Contato" subtitle="Vamos conversar" />
+
+  <div class="contact__container container">
+    <div class="contact__info" appReveal="left">
+      <div class="contact__item">
+        <i class="uil uil-phone-alt contact__icon" aria-hidden="true"></i>
+        <div>
+          <h3 class="contact__label">Telefone / WhatsApp</h3>
+          <a class="contact__value" [href]="whatsappUrl" target="_blank" rel="noopener">{{
+            profile.phone
+          }}</a>
+        </div>
+      </div>
+      <div class="contact__item">
+        <i class="uil uil-envelope contact__icon" aria-hidden="true"></i>
+        <div>
+          <h3 class="contact__label">E-mail</h3>
+          <a class="contact__value" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+        </div>
+      </div>
+      <div class="contact__item">
+        <i class="uil uil-map-marker contact__icon" aria-hidden="true"></i>
+        <div>
+          <h3 class="contact__label">Localização</h3>
+          <span class="contact__value">{{ profile.location }}</span>
+        </div>
+      </div>
+    </div>
+
+    <form class="contact__form" appReveal="right" [revealDelay]="150" (submit)="send($event)">
+      <div class="contact__row">
+        <div class="contact__field">
+          <label class="contact__field-label" for="contact-name">Nome</label>
+          <input
+            class="contact__input"
+            id="contact-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            required
+          />
+        </div>
+        <div class="contact__field">
+          <label class="contact__field-label" for="contact-email">E-mail</label>
+          <input
+            class="contact__input"
+            id="contact-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+          />
+        </div>
+      </div>
+      <div class="contact__field">
+        <label class="contact__field-label" for="contact-message">Mensagem</label>
+        <textarea
+          class="contact__input"
+          id="contact-message"
+          name="message"
+          rows="7"
+          required
+        ></textarea>
+      </div>
+      <button type="submit" class="button">
+        Enviar mensagem <i class="uil uil-message button__icon" aria-hidden="true"></i>
+      </button>
+    </form>
+  </div>
+</section>

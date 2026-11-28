@@ -1,0 +1,142 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.home {
+  &__container {
+    gap: 1rem;
+
+    @include up(md) {
+      row-gap: 5rem;
+    }
+  }
+
+  // Mobile: redes sociais + foto lado a lado, texto abaixo.
+  &__content {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    grid-template-areas:
+      'social img'
+      'data data';
+    align-items: center;
+    gap: 1.5rem;
+    padding-top: 3.5rem;
+
+    @include up(sm) {
+      grid-template-columns: max-content 1fr 1fr;
+      grid-template-areas: 'social data img';
+    }
+
+    @include up(md) {
+      column-gap: 2rem;
+      padding-top: 5.5rem;
+    }
+  }
+
+  &__social {
+    grid-area: social;
+    display: grid;
+    gap: 1rem;
+
+    @include up(lg) {
+      translate: -4rem 0; // `translate` não conflita com o `transform` da animação de entrada
+    }
+  }
+
+  &__social-link {
+    color: var(--first-color);
+    font-size: 1.25rem;
+    transition:
+      color 0.3s,
+      transform 0.3s var(--ease-out);
+
+    &:hover {
+      color: var(--first-color-alt);
+      transform: scale(1.2);
+    }
+  }
+
+  &__img {
+    grid-area: img;
+    justify-self: center;
+  }
+
+  &__blob {
+    display: block;
+    width: 180px;
+    fill: var(--first-color);
+    animation: float 6s ease-in-out infinite;
+
+    @include up(sm) {
+      width: 200px;
+    }
+
+    @include up(md) {
+      width: 270px;
+    }
+
+    @include up(lg) {
+      width: 320px;
+    }
+  }
+
+  &__data {
+    grid-area: data;
+  }
+
+  &__title {
+    font-size: var(--big-font-size);
+    line-height: 1.2;
+  }
+
+  &__subtitle {
+    margin-bottom: var(--mb-0-75);
+    color: var(--text-color);
+    font-size: var(--h3-font-size);
+    font-weight: var(--font-medium);
+  }
+
+  &__description {
+    margin-bottom: var(--mb-2);
+  }
+
+  &__scroll {
+    display: none;
+    width: fit-content;
+    align-items: center;
+    gap: var(--mb-0-25);
+    color: var(--first-color);
+
+    @include up(md) {
+      display: inline-flex;
+    }
+  }
+
+  &__scroll-mouse {
+    font-size: 2rem;
+  }
+
+  &__scroll-name {
+    color: var(--title-color);
+    font-size: var(--small-font-size);
+  }
+
+  &__scroll-arrow {
+    font-size: 1.25rem;
+    animation: bounce 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-0.6rem);
+  }
+}
+
+@keyframes bounce {
+  50% {
+    transform: translateY(0.3rem);
+  }
+}

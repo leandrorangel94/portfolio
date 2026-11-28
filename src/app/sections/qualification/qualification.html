@@ -1,0 +1,42 @@
+<section class="qualification section" id="qualification">
+  <app-section-title title="Trajetória" subtitle="Minha jornada" />
+
+  <div class="qualification__container container">
+    <div class="qualification__tabs" role="tablist" appReveal>
+      @for (tab of tabs; track tab.id) {
+        <button
+          type="button"
+          role="tab"
+          class="qualification__tab"
+          [class.qualification__tab--active]="active() === tab.id"
+          [attr.aria-selected]="active() === tab.id"
+          (click)="active.set(tab.id)"
+        >
+          <i class="uil {{ tab.icon }}" aria-hidden="true"></i> {{ tab.label }}
+        </button>
+      }
+    </div>
+
+    <ol class="qualification__list" role="tabpanel">
+      @for (item of items(); track item.title + item.period; let i = $index) {
+        <li
+          class="qualification__item"
+          animate.enter="slide-enter"
+          [style.animation-delay]="i * 70 + 'ms'"
+        >
+          <div class="qualification__marker" aria-hidden="true">
+            <span class="qualification__dot"></span>
+            <span class="qualification__line"></span>
+          </div>
+          <div class="qualification__content">
+            <h3 class="qualification__title">{{ item.title }}</h3>
+            <span class="qualification__place">{{ item.place }}</span>
+            <span class="qualification__period">
+              <i class="uil uil-calendar-alt" aria-hidden="true"></i> {{ item.period }}
+            </span>
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

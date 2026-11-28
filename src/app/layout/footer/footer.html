@@ -1,0 +1,32 @@
+<footer class="footer">
+  <div class="footer__container container grid">
+    <div>
+      <h2 class="footer__title">{{ profile.name }}</h2>
+      <span class="footer__subtitle">{{ profile.role }}</span>
+    </div>
+
+    <ul class="footer__links">
+      @for (link of links; track link.id) {
+        <li>
+          <a class="footer__link" [href]="'#' + link.id">{{ link.label }}</a>
+        </li>
+      }
+    </ul>
+
+    <div class="footer__socials">
+      @for (social of socials; track social.label) {
+        <a
+          class="footer__social"
+          [href]="social.url"
+          [attr.target]="social.url.startsWith('http') ? '_blank' : null"
+          [attr.rel]="social.url.startsWith('http') ? 'noopener' : null"
+          [attr.aria-label]="social.label"
+        >
+          <i class="uil {{ social.icon }}" aria-hidden="true"></i>
+        </a>
+      }
+    </div>
+  </div>
+
+  <p class="footer__copy">&copy; {{ year }} {{ profile.name }}. Todos os direitos reservados.</p>
+</footer>

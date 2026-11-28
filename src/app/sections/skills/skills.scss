@@ -1,0 +1,76 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.skills {
+  &__container {
+    --container-max: 560px;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: var(--mb-0-75);
+    width: 100%;
+    padding: 0 0 var(--mb-1-5);
+    text-align: left;
+  }
+
+  &__icon,
+  &__arrow {
+    color: var(--first-color);
+    font-size: 2rem;
+  }
+
+  &__title {
+    display: block;
+    color: var(--title-color);
+    font-size: var(--h3-font-size);
+    font-weight: var(--font-semi-bold);
+  }
+
+  &__subtitle {
+    display: block;
+    color: var(--text-color-light);
+    font-size: var(--small-font-size);
+  }
+
+  &__arrow {
+    margin-left: auto;
+    transition: transform 0.4s var(--ease-out);
+  }
+
+  // Abre/fecha animando a altura (0fr -> 1fr) sem medir o conteúdo em JS.
+  &__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s var(--ease-out);
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-height: 0;
+    padding-left: 2.75rem;
+    overflow: hidden;
+  }
+
+  &__group {
+    margin-bottom: var(--mb-1-5);
+
+    &--open .skills__panel {
+      grid-template-rows: 1fr;
+    }
+
+    &--open .skills__arrow {
+      transform: rotate(-180deg);
+    }
+
+    &--open .skills__list {
+      padding-bottom: var(--mb-1);
+    }
+  }
+}

@@ -1,0 +1,26 @@
+<section class="about section" id="about">
+  <app-section-title title="Sobre mim" subtitle="Minha introdução" />
+
+  <div class="about__container container grid">
+    <div class="about__photo" appReveal="left" aria-hidden="true">{{ profile.initials }}</div>
+
+    <div class="about__data" appReveal="right" [revealDelay]="150">
+      @for (paragraph of profile.about; track $index) {
+        <p class="about__description">{{ paragraph }}</p>
+      }
+
+      <div class="about__info">
+        @for (stat of stats; track stat.value) {
+          <div class="about__stat">
+            <span class="about__stat-value">{{ stat.value }}</span>
+            <span class="about__stat-label">{{ stat.label[0] }} <br />{{ stat.label[1] }}</span>
+          </div>
+        }
+      </div>
+
+      <a [href]="profile.cv" download class="button">
+        Baixar CV <i class="uil uil-download-alt button__icon" aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
+</section>

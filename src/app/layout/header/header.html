@@ -1,0 +1,59 @@
+<header class="header" [class.header--scrolled]="scroll.scrolled()" id="header">
+  <div class="header__progress" [style.transform]="progressTransform()" aria-hidden="true"></div>
+
+  <nav class="nav container" style="--container-max: 968px" aria-label="Principal">
+    <a href="#home" class="nav__logo">{{ name }}</a>
+
+    <div class="nav__menu" [class.nav__menu--open]="menuOpen()">
+      <ul class="nav__list">
+        @for (item of items; track item.id) {
+          <li>
+            <a
+              class="nav__link"
+              [href]="'#' + item.id"
+              [class.nav__link--active]="scroll.activeSection() === item.id"
+              [attr.aria-current]="scroll.activeSection() === item.id ? 'true' : null"
+              (click)="menuOpen.set(false)"
+            >
+              <i class="uil nav__icon {{ item.icon }}" aria-hidden="true"></i>
+              {{ item.label }}
+            </a>
+          </li>
+        }
+      </ul>
+      <button
+        type="button"
+        class="nav__close"
+        aria-label="Fechar menu"
+        (click)="menuOpen.set(false)"
+      >
+        <i class="uil uil-times" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="nav__actions">
+      <button
+        type="button"
+        class="nav__button"
+        [attr.aria-label]="theme.dark() ? 'Ativar tema claro' : 'Ativar tema escuro'"
+        (click)="theme.toggle()"
+      >
+        <i
+          class="uil"
+          [class.uil-moon]="!theme.dark()"
+          [class.uil-sun]="theme.dark()"
+          aria-hidden="true"
+        ></i>
+      </button>
+      <button
+        type="button"
+        class="nav__button nav__toggle"
+        aria-label="Abrir menu"
+        [attr.aria-expanded]="menuOpen()"
+        (click)="menuOpen.set(true)"
+      >
+        <i class="uil uil-apps" aria-hidden="true"></i>
+      </button>
+    </div>
+  </nav>
+</header>

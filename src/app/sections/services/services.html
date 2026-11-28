@@ -1,0 +1,47 @@
+<section class="services section" id="services">
+  <app-section-title title="O que eu faço" subtitle="Áreas de atuação" />
+
+  <div class="services__container container">
+    @for (service of services; track service.title; let i = $index) {
+      <article class="services__card" appReveal [revealDelay]="i * 120">
+        <i class="uil {{ service.icon }} services__icon" aria-hidden="true"></i>
+        <h3 class="services__title">{{ service.title }}</h3>
+        <button type="button" class="button button--link services__more" (click)="open(i)">
+          Ver mais <i class="uil uil-arrow-right button__icon" aria-hidden="true"></i>
+        </button>
+      </article>
+    }
+  </div>
+
+  @if (selected(); as service) {
+    <div
+      class="modal"
+      animate.enter="backdrop-enter"
+      animate.leave="backdrop-leave"
+      (click)="close()"
+    >
+      <div
+        class="modal__content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="services-modal-title"
+        animate.enter="pop-enter"
+        animate.leave="pop-leave"
+        (click)="$event.stopPropagation()"
+      >
+        <h3 class="modal__title" id="services-modal-title">{{ service.title }}</h3>
+        <button type="button" class="modal__close" aria-label="Fechar" (click)="close()">
+          <i class="uil uil-times" aria-hidden="true"></i>
+        </button>
+        <ul class="modal__list">
+          @for (point of service.points; track point) {
+            <li class="modal__item">
+              <i class="uil uil-check-circle modal__check" aria-hidden="true"></i>
+              <p>{{ point }}</p>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  }
+</section>
